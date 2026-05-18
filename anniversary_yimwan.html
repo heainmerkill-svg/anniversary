@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ครบรอบ 2 เดือน 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f4a7b9;
+    --blush: #fce4ec;
+    --lavender: #e8d5f5;
+    --cream: #fff9f5;
+    --text: #7a4f5a;
+    --soft: #c9899a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Sarabun', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating petals */
+  .petals-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    animation: fadeUp 1s ease both;
+  }
+
+  .header .emoji-big {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: heartbeat 2s ease infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: var(--soft);
+    line-height: 1.3;
+  }
+
+  .header p {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: #c9a0ab;
+    letter-spacing: 0.05em;
+  }
+
+  /* Card base */
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 1.8rem;
+    width: 100%;
+    box-shadow: 0 4px 30px rgba(244, 167, 185, 0.15);
+    animation: fadeUp 1s ease both;
+  }
+
+  .card-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Countdown */
+  .countdown-card { animation-delay: 0.2s; }
+
+  .timer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    text-align: center;
+  }
+
+  .timer-box {
+    background: linear-gradient(135deg, var(--blush), var(--lavender));
+    border-radius: 16px;
+    padding: 0.8rem 0.4rem;
+  }
+
+  .timer-num {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--soft);
+    line-height: 1;
+    display: block;
+  }
+
+  .timer-label {
+    font-size: 0.65rem;
+    color: #b89aa5;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  .anniversary-date {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #c9a0ab;
+  }
+
+  .anniversary-date strong {
+    color: var(--soft);
+  }
+
+  /* Love letter */
+  .letter-card { animation-delay: 0.4s; }
+
+  .names-banner {
+    background: linear-gradient(135deg, var(--blush), var(--lavender));
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--soft);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .letter-text {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #9a6870;
+    white-space: pre-line;
+  }
+
+  .letter-sign {
+    margin-top: 1.2rem;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--pink);
+  }
+
+  /* Milestone */
+  .milestone-card { animation-delay: 0.6s; }
+
+  .milestone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .milestone-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    color: #9a6870;
+  }
+
+  .milestone-dot {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #d4aab5;
+    animation: fadeUp 1s ease both;
+    animation-delay: 0.8s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Divider */
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(to right, var(--pink), var(--lavender));
+    border-radius: 2px;
+    margin: 0.8rem auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-bg" id="petals"></div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="emoji-big">🌸</span>
+    <h1>ครบรอบ 2 เดือนแล้วนะ</h1>
+    <p>ปุ๊บปั๊บ &amp; ยิ้มหวาน</p>
+  </div>
+
+  <!-- Countdown -->
+  <div class="card countdown-card">
+    <div class="card-title">⏳ นับจากวันที่เราเริ่มต้น</div>
+    <div class="timer-grid">
+      <div class="timer-box">
+        <span class="timer-num" id="days">--</span>
+        <span class="timer-label">วัน</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="hours">--</span>
+        <span class="timer-label">ชั่วโมง</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="minutes">--</span>
+        <span class="timer-label">นาที</span>
+      </div>
+      <div class="timer-box">
+        <span class="timer-num" id="seconds">--</span>
+        <span class="timer-label">วินาที</span>
+      </div>
+    </div>
+    <div class="anniversary-date">
+      เริ่มต้นกัน <strong>19 มีนาคม 2026</strong> 💗
+    </div>
+  </div>
+
+  <!-- Love Letter -->
+  <div class="card letter-card">
+    <div class="card-title">💌 ข้อความจากใจ</div>
+    <div class="names-banner">ปุ๊บปั๊บ → ยิ้มหวาน 🌷</div>
+    <div class="letter-text">ถึงหมูอ้น,
+
+ผ่านมา 2 เดือนแล้วนะที่เราคบกัน มันมีทั้งความสุขและความเศร้า พี่มีความสุขมากเลย พี่รู้สึกโชคดีมากๆ ที่มีหนูเป็นแฟน พี่อยากคบกับหนูไปนานๆๆๆ
+
+ถึงวันแรกที่เราได้คุยกันนะ ฮ่าไปหน่อย แต่ก็ขอบคุณที่ลงสตรีมถังซานในวันนั้นนะ 52627 เอาจริงก็คิดว่าผช.พิมหนู พี่นี้โครตเอ๋อเลย ขอบคุณนะที่คบกับพี่มา 2 เดือน ระยะเวลา 2 เดือนนี้พี่ได้เรียนรู้อะไรเยอะมากกก มีทั้งรอยยิ้มแล้วก็มีช่วงเวลาเศร้าๆ ถือว่าเป็นบทเรียนกันไปนะ อยากให้หนูคบกับพี่ไปนานๆ
+
+ขอบคุณที่เลือกพี่ให้เดินไปพร้อมกับหนูนะ อยากเติบโตไปพร้อมๆ กัน แล้วก็หวังว่าสักวันนึงเราจะได้เจอกันนะ 🤍</div>
+    <div class="divider"></div>
+    <div class="letter-sign">จากหมูคลั่งปั๊บ 💗</div>
+  </div>
+
+  <!-- Milestones -->
+  <div class="card milestone-card">
+    <div class="card-title">✨ 2 เดือนที่น่าจดจำ</div>
+    <div class="milestone-list">
+      <div class="milestone-item">
+        <div class="milestone-dot">🌱</div>
+        <span>วันแรกที่รู้จักกัน — 31 ม.ค. 2569</span>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-dot">💗</div>
+        <span>เริ่มคบกัน — 19 มี.ค. 2569</span>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-dot">💬</div>
+        <span>ช่วงเวลาแรกที่ได้คุยกัน อาจจะมีไม่มีเข้าใจกันบ้าง แต่ก็ขอบคุณนะที่ได้กลับมาคบกัน</span>
+      </div>
+      <div class="milestone-item">
+        <div class="milestone-dot">🎉</div>
+        <span>ตอนนี้จะรักหมูอ้นคนเดียวเล้ยย 🤍</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    สร้างด้วยรัก เพื่อยิ้มหวาน 🌸<br>
+    จากปุ๊บปั๊บ ด้วยหัวใจทั้งดวง 💗
+  </div>
+
+</div>
+
+<script>
+  // Floating petals
+  const petalEmojis = ['🌸', '🌷', '💗', '✨', '🌺', '💕'];
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+    container.appendChild(p);
+  }
+
+  // Countdown from start date
+  const startDate = new Date('2026-03-19T00:00:00');
+
+  function updateTimer() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    if (diff < 0) {
+      document.getElementById('days').textContent = '0';
+      document.getElementById('hours').textContent = '00';
+      document.getElementById('minutes').textContent = '00';
+      document.getElementById('seconds').textContent = '00';
+      return;
+    }
+
+    const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = days;
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
